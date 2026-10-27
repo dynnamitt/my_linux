@@ -16,6 +16,7 @@ This is a personal dotfiles repository (`my_linux`) containing shell scripts, co
 ### Configuration Management
 - **Dotfile symlinking**: Creates symlinks from `~/.my_linux/` to home directory
 - **Key configs**: tmux.conf, vimrc, xinitrc, ghci.conf, terraformrc, _ctags, _emacs
+- **`claude-global.md`** - global Claude Code instructions, symlinked to `~/.claude/CLAUDE.md`
 - **Shell integration**: `sh-init.d/20-aliases` sourced by .zshrc for aliases and functions
 
 ### Utility Scripts

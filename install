@@ -93,6 +93,7 @@ symlinks() {
   lnk _ctags .ctags
   lnk _emacs .emacs
   lnk ghci.conf .ghci
+  mkdir -p ~/.claude && lnk claude-global.md .claude/CLAUDE.md
 }
 
 agent_skills() {
