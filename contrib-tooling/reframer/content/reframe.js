@@ -343,9 +343,7 @@
     // scripts and MutationObservers often track the original and would remove it once
     // we restructure the DOM — leaving a black page with no image. A fresh node, with
     // only `src`, is invisible to the page's scripts.
-    const img = document.createElement("img");
-    // Constrain to the viewport: natural-size images would otherwise overflow.
-    img.style.cssText = "max-width:100vw;max-height:100vh;object-fit:contain";
+    const img = document.createElement("img"); // unstyled: natural size, page scrolls
     // Dead-end guard: hotlink protection or an expired signed URL would otherwise
     // leave the user on a black page with a broken image and no way back.
     img.onerror = () => location.reload();
@@ -358,9 +356,10 @@
     back.append(img);
 
     const body = document.createElement("body");
-    // overflow:hidden: nothing may scroll or spill, whatever the img does.
+    // `safe center`: an img larger than the viewport overflows right/down only, so
+    // plain `center` would push its left/top edge out of scroll reach.
     body.style.cssText =
-      "margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#000;overflow:hidden";
+      "margin:0;min-height:100vh;display:flex;align-items:safe center;justify-content:safe center;background:#000";
     body.append(back);
 
     if (urls.length) {
